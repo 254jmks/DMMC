@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Double Mega Missionary Church – Nairobi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9960C;--gold-light:#F0C040;--gold-pale:#FDF6E3;
+  --dark:#0D0D0D;--dark2:#161616;--dark3:#1F1F1F;
+  --white:#FFFFFF;--offwhite:#F9F7F2;--text:#1A1A1A;--muted:#666;
+  --border:rgba(0,0,0,0.08);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(13,13,13,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:72px;border-bottom:1px solid rgba(201,150,12,0.2);}
+.nav-brand{display:flex;align-items:center;gap:14px;}
+.nav-cross{width:32px;height:32px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-cross svg{width:16px;height:16px;fill:var(--gold);}
+.nav-name{font-family:'Playfair Display',serif;font-size:14px;color:var(--white);font-weight:700;line-height:1.3;}
+.nav-name span{display:block;font-family:'Inter',sans-serif;font-size:10px;color:rgba(255,255,255,0.4);font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-top:1px;}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
+.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold-light);}
+.nav-cta{background:var(--gold);color:var(--dark)!important;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:9px 22px;transition:background 0.2s;}
+.nav-cta:hover{background:var(--gold-light)!important;}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center;}
+.hero-img{position:absolute;inset:0;background:url('DSC09739-Enhanced-NR.jpg') center/cover no-repeat;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.55) 55%,rgba(0,0,0,0.25) 100%);}
+.hero-content{position:relative;z-index:2;padding:0 6%;max-width:780px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;}
+.hero-line{width:40px;height:2px;background:var(--gold);}
+.hero-eyebrow span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);font-weight:600;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(38px,6.5vw,82px);color:var(--white);font-weight:900;line-height:1.04;margin-bottom:8px;}
+.hero-title .accent{color:var(--gold-light);}
+.hero-loc{font-size:clamp(12px,1.8vw,16px);color:rgba(255,255,255,0.45);font-weight:300;letter-spacing:5px;text-transform:uppercase;margin-bottom:28px;}
+.hero-verse{font-size:15px;color:rgba(255,255,255,0.58);font-style:italic;font-weight:300;line-height:1.8;max-width:500px;margin-bottom:48px;border-left:2px solid var(--gold);padding-left:18px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:var(--dark);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:15px 38px;text-decoration:none;display:inline-block;transition:all 0.2s;border:none;cursor:pointer;font-family:'Inter',sans-serif;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:var(--white);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:15px 38px;border:1.5px solid rgba(255,255,255,0.35);text-decoration:none;display:inline-block;transition:all 0.2s;}
+.btn-ghost:hover{border-color:var(--gold-light);color:var(--gold-light);}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.3);font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+.hero-scroll-bar{width:1px;height:44px;background:linear-gradient(to bottom,rgba(201,150,12,0.7),transparent);animation:scrollbar 2s ease-in-out infinite;}
+@keyframes scrollbar{0%,100%{opacity:0.4}50%{opacity:1}}
+
+/* SERVICE TICKER */
+.service-ticker{background:var(--dark);border-top:3px solid var(--gold);border-bottom:1px solid rgba(201,150,12,0.15);display:flex;align-items:stretch;}
+.ticker-label{background:var(--gold);color:var(--dark);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0 28px;display:flex;align-items:center;white-space:nowrap;flex-shrink:0;}
+.ticker-content{display:flex;align-items:center;padding:20px 32px;gap:40px;flex-wrap:wrap;}
+.ticker-item{display:flex;align-items:center;gap:12px;}
+.ticker-icon{width:36px;height:36px;background:rgba(201,150,12,0.12);border:1px solid rgba(201,150,12,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ticker-icon svg{width:16px;height:16px;fill:var(--gold);}
+.ticker-text-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);font-weight:600;margin-bottom:3px;}
+.ticker-text-val{font-family:'Playfair Display',serif;font-size:16px;color:var(--white);font-weight:700;}
+.ticker-text-sub{font-size:12px;color:rgba(255,255,255,0.45);font-weight:300;margin-top:2px;}
+.ticker-sep{width:1px;height:48px;background:rgba(255,255,255,0.08);}
+
+/* PHOTO STRIP */
+.photo-strip{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:280px 280px;gap:4px;background:var(--dark);}
+.photo-strip-item{overflow:hidden;position:relative;}
+.photo-strip-item img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.88);transition:filter 0.35s,transform 0.45s;}
+.photo-strip-item:hover img{filter:brightness(1.05);transform:scale(1.03);}
+.photo-tall{grid-row:span 2;}
+.photo-strip-item::after{content:attr(data-label);position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:rgba(255,255,255,0.8);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+
+/* SECTION */
+section{padding:100px 6%;}
+.container{max-width:1240px;margin:0 auto;}
+.section-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;}
+.section-tag-line{width:32px;height:2px;background:var(--gold);}
+.section-tag span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,50px);font-weight:900;line-height:1.1;color:var(--text);margin-bottom:20px;}
+.section-title .gold{color:var(--gold);}
+.title-white{color:var(--white);}
+
+/* ABOUT */
+#about{background:var(--offwhite);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.about-body p{font-size:16px;line-height:1.9;color:#4a4a4a;margin-bottom:22px;font-weight:300;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(0,0,0,0.07);margin-top:44px;}
+.stat{background:var(--white);padding:28px 24px;text-align:center;transition:background 0.2s;}
+.stat:hover{background:var(--gold-pale);}
+.stat-n{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:6px;}
+.stat-l{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;}
+.about-card{background:var(--dark);padding:52px 44px;position:relative;overflow:hidden;}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold);}
+.about-card-bg{font-family:'Playfair Display',serif;font-size:120px;color:rgba(201,150,12,0.05);position:absolute;bottom:-20px;right:-10px;line-height:1;font-weight:900;pointer-events:none;user-select:none;}
+.about-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:20px;}
+.about-card h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--white);font-weight:700;margin-bottom:20px;line-height:1.3;}
+.about-card p{color:rgba(255,255,255,0.6);font-size:15px;line-height:1.85;font-weight:300;margin-bottom:18px;}
+.founder-chip{display:inline-flex;align-items:center;gap:12px;background:rgba(201,150,12,0.1);border:1px solid rgba(201,150,12,0.25);padding:12px 18px;margin-top:20px;}
+.fc-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+.founder-chip span{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;}
+.founder-chip strong{color:var(--gold-light);}
+
+/* VALUES */
+#values{background:var(--white);}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:52px;}
+.val{background:var(--white);padding:44px 36px;border-top:3px solid transparent;transition:all 0.25s;}
+.val:hover{border-top-color:var(--gold);background:var(--gold-pale);}
+.val-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;color:rgba(201,150,12,0.15);line-height:1;margin-bottom:18px;}
+.val-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:12px;}
+.val-desc{font-size:14px;color:var(--muted);line-height:1.8;font-weight:300;}
+
+/* SERMONS */
+#sermons{background:var(--dark);}
+.sermons-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:20px;}
+.sermons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(201,150,12,0.12);}
+.sermon-card{background:var(--dark2);padding:40px 32px;transition:background 0.2s;cursor:pointer;border-top:2px solid transparent;}
+.sermon-card:hover{background:var(--dark3);border-top-color:var(--gold);}
+.sermon-cat{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px;}
+.sermon-title{font-family:'Playfair Display',serif;font-size:19px;color:var(--white);font-weight:700;line-height:1.4;margin-bottom:14px;}
+.sermon-text{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.75;font-weight:300;margin-bottom:28px;}
+.sermon-link{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700;text-decoration:none;transition:gap 0.2s;}
+.sermon-link:hover{gap:14px;}
+
+/* GALLERY */
+#gallery{background:var(--dark2);padding:80px 0;}
+.gallery-label{text-align:center;padding:0 6%;margin-bottom:40px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px;gap:3px;}
+.gallery-item{overflow:hidden;position:relative;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;filter:brightness(0.85);transition:filter 0.35s,transform 0.4s;}
+.gallery-item:hover img{filter:brightness(1.05);transform:scale(1.04);}
+.gallery-wide{grid-column:span 2;}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent 60%);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:16px;}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-overlay span{font-size:11px;color:rgba(255,255,255,0.8);letter-spacing:1px;font-weight:500;text-transform:uppercase;}
+
+/* EVENTS */
+#events{background:var(--offwhite);}
+.events-list{margin-top:52px;display:flex;flex-direction:column;gap:3px;}
+.event-row{background:var(--white);display:flex;align-items:stretch;transition:transform 0.15s,box-shadow 0.15s;overflow:hidden;}
+.event-row:hover{transform:translateX(6px);box-shadow:-6px 0 0 var(--gold);}
+.event-date{background:var(--dark);min-width:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 16px;flex-shrink:0;}
+.ev-day{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--gold-light);line-height:1;}
+.ev-mon{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);font-weight:600;margin-top:4px;}
+.event-body{padding:22px 28px;flex:1;border-left:3px solid var(--gold);}
+.event-name{font-size:17px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.event-meta{font-size:13px;color:var(--muted);font-weight:300;line-height:1.5;}
+.event-badge{background:rgba(201,150,12,0.1);border:1px solid rgba(201,150,12,0.35);color:var(--gold);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;align-self:center;margin-right:24px;white-space:nowrap;flex-shrink:0;}
+
+/* CONTACT */
+#contact{background:var(--dark);padding-bottom:0;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:start;padding-bottom:80px;}
+.contact-items{margin-top:44px;display:flex;flex-direction:column;gap:28px;}
+.ci{display:flex;gap:16px;align-items:flex-start;}
+.ci-icon{width:46px;height:46px;background:rgba(201,150,12,0.1);border:1px solid rgba(201,150,12,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-icon svg{width:18px;height:18px;fill:var(--gold);}
+.ci-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);font-weight:600;margin-bottom:5px;}
+.ci-val{font-size:15px;color:rgba(255,255,255,0.8);font-weight:300;line-height:1.6;}
+.social-row{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap;}
+.social-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.55);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:10px 18px;text-decoration:none;transition:all 0.2s;}
+.social-btn:hover{border-color:var(--gold);color:var(--gold-light);}
+.social-btn svg{width:14px;height:14px;fill:currentColor;}
+.contact-form-wrap h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--white);font-weight:700;margin-bottom:8px;line-height:1.3;}
+.contact-form-wrap p{font-size:14px;color:rgba(255,255,255,0.4);font-weight:300;margin-bottom:32px;line-height:1.7;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-group{margin-bottom:16px;}
+.form-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--white);font-family:'Inter',sans-serif;font-size:14px;font-weight:300;padding:14px 16px;outline:none;transition:border-color 0.2s;}
+.form-input:focus{border-color:var(--gold);}
+.form-input::placeholder{color:rgba(255,255,255,0.25);}
+textarea.form-input{resize:vertical;min-height:120px;}
+.map-section{width:100%;height:420px;border-top:3px solid var(--gold);overflow:hidden;}
+.map-section iframe{width:100%;height:100%;border:none;display:block;}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid rgba(201,150,12,0.15);padding:40px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-brand{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:13px;font-weight:700;}
+.footer-brand span{display:block;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,0.25);font-weight:500;text-transform:uppercase;margin-top:3px;}
+.footer-links{display:flex;gap:28px;list-style:none;flex-wrap:wrap;}
+.footer-links a{font-size:11px;color:rgba(255,255,255,0.35);text-decoration:none;letter-spacing:1px;text-transform:uppercase;font-weight:600;transition:color 0.2s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.2);font-weight:300;}
+
+/* MOBILE */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  section{padding:64px 5%;}
+  .photo-strip{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;}
+  .photo-tall{grid-row:span 1;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px;}
+  .values-grid,.sermons-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,180px);}
+  .gallery-wide{grid-column:span 1;}
+  footer{flex-direction:column;text-align:center;}
+  .footer-links{justify-content:center;}
+  .form-row-2{grid-template-columns:1fr;}
+  .ticker-content{gap:20px;padding:16px 20px;}
+  .ticker-sep{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-cross">
+      <svg viewBox="0 0 24 24"><path d="M11 2v7H4v4h7v9h2v-9h7v-4h-7V2z"/></svg>
+    </div>
+    <div class="nav-name">
+      Double Mega Missionary Church
+      <span>Nairobi, Kenya</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#sermons">Sermons</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-line"></div>
+      <span>Welcome to DMMC Nairobi</span>
+    </div>
+    <h1 class="hero-title">
+      Double <span class="accent">Mega</span><br>Missionary<br>Church
+    </h1>
+    <p class="hero-loc">Nairobi · Kenya</p>
+    <p class="hero-verse">
+      "Go ye therefore, and teach all nations… and lo, I am with you always, even unto the end of the world." — Matthew 28:19–20
+    </p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-gold">Discover More</a>
+      <a href="#contact" class="btn-ghost">Join Us Sunday</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-bar"></div>
+  </div>
+</section>
+
+<!-- SERVICE TICKER -->
+<div id="services">
+  <div class="service-ticker">
+    <div class="ticker-label">Sunday Service</div>
+    <div class="ticker-content">
+      <div class="ticker-item">
+        <div class="ticker-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <div>
+          <div class="ticker-text-label">Weekly Service</div>
+          <div class="ticker-text-val">Miracle Encounter Service</div>
+          <div class="ticker-text-sub">Every Sunday · 10:00 AM – 1:00 PM</div>
+        </div>
+      </div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item">
+        <div class="ticker-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <div class="ticker-text-label">Find Us</div>
+          <div class="ticker-text-val">Nairobi, Kenya</div>
+          <div class="ticker-text-sub">Part of UD-OLGC · Est. 1987</div>
+        </div>
+      </div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item">
+        <div class="ticker-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-3v-3h-2v3h-3v2h3v3h2v-3h3zm2-9H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+        </div>
+        <div>
+          <div class="ticker-text-label">Connect With Us</div>
+          <div class="ticker-text-val">DMMC Nairobi</div>
+          <div class="ticker-text-sub">Facebook · YouTube · @DMMCNairobi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip">
+  <div class="photo-strip-item photo-tall" data-label="Our Church Campus">
+    <img src="WhatsApp_Image_2025-03-14_at_5_41_29_PM.jpeg" alt="DMMC Nairobi campus">
+  </div>
+  <div class="photo-strip-item" data-label="Miracle Encounter Service">
+    <img src="DSC09739-Enhanced-NR.jpg" alt="Worship service">
+  </div>
+  <div class="photo-strip-item" data-label="The Stone Steeple">
+    <img src="WhatsApp_Image_2024-06-06_at_11_42_01_AM.jpeg" alt="Church steeple">
+  </div>
+  <div class="photo-strip-item" data-label="Evening Glow">
+    <img src="Ff7rGy4XEAY7l_A__1_.jpeg" alt="Evening at DMMC">
+  </div>
+  <div class="photo-strip-item" data-label="Church Grounds">
+    <img src="ChatGPT_Image_Mar_21__2026__11_21_25_AM.png" alt="Church grounds">
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">
+          <div class="section-tag-line"></div>
+          <span>Who We Are</span>
+        </div>
+        <h2 class="section-title">Planted in Nairobi.<br>Sent to <span class="gold">the Nations.</span></h2>
+        <div class="about-body">
+          <p>Double Mega Missionary Church – Nairobi is a Spirit-filled Pentecostal church and a branch of the United Denominations Originating from the Lighthouse Group of Churches (UD-OLGC), one of the world's largest missionary movements, founded by Bishop Dag Heward-Mills in 1987.</p>
+          <p>We exist to fulfil the Great Commission — winning souls, planting churches, and raising disciples across Nairobi, East Africa, and the nations. Our church is a community of believers passionate about prayer, the Word of God, evangelism, and missions.</p>
+          <p>Whether you are visiting for the first time or seeking a spiritual home, you are welcome at DMMC Nairobi — where lives are transformed every Sunday.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat"><div class="stat-n">90+</div><div class="stat-l">Countries Reached</div></div>
+          <div class="stat"><div class="stat-n">3,500+</div><div class="stat-l">Global Churches</div></div>
+          <div class="stat"><div class="stat-n">18M+</div><div class="stat-l">Souls Won</div></div>
+          <div class="stat"><div class="stat-n">41+</div><div class="stat-l">Denominations</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="about-card">
+          <div class="about-card-bg">✝</div>
+          <div class="about-tag">Our Vision &amp; Mission</div>
+          <h3>A Church Built for the Great Commission</h3>
+          <p>Our vision is to build a Double Mega Church in Nairobi — large in number, strong in mission, deep in Spirit — training believers and sending missionaries throughout Kenya and the nations.</p>
+          <p>We focus on youth and campus outreach, urban evangelism, prayer, leadership development, and church growth — rooted in loyalty, discipleship, and the power of the Holy Spirit.</p>
+          <div class="founder-chip">
+            <div class="fc-dot"></div>
+            <span>Part of UD-OLGC, founded by <strong>Bishop Dag Heward-Mills</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="container">
+    <div class="section-tag"><div class="section-tag-line"></div><span>What We Stand For</span></div>
+    <h2 class="section-title">Our Core <span class="gold">Values</span></h2>
+    <div class="values-grid">
+      <div class="val"><div class="val-num">01</div><div class="val-title">Evangelism</div><p class="val-desc">Soul-winning is at the heart of everything we do. We take the Good News to the streets, campuses, and communities of Nairobi and beyond.</p></div>
+      <div class="val"><div class="val-num">02</div><div class="val-title">Discipleship</div><p class="val-desc">We train believers to become strong, rooted disciples — equipped with the Word, empowered by the Spirit, and ready for ministry.</p></div>
+      <div class="val"><div class="val-num">03</div><div class="val-title">Missions</div><p class="val-desc">We train and send believers to plant churches worldwide, fulfilling the Great Commission both locally and globally.</p></div>
+      <div class="val"><div class="val-num">04</div><div class="val-title">Prayer</div><p class="val-desc">We are a house of prayer. From Prayer Clinics to corporate worship, prayer is the engine of all genuine spiritual transformation.</p></div>
+      <div class="val"><div class="val-num">05</div><div class="val-title">Loyalty</div><p class="val-desc">Loyalty to God, to leadership, and to one another is foundational — building a community of trust, accountability, and spiritual integrity.</p></div>
+      <div class="val"><div class="val-num">06</div><div class="val-title">Excellence</div><p class="val-desc">We pursue excellence in worship, leadership, and ministry — offering God and our congregation nothing but our very best.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERMONS -->
+<section id="sermons">
+  <div class="container">
+    <div class="sermons-header">
+      <div>
+        <div class="section-tag"><div class="section-tag-line"></div><span>Messages</span></div>
+        <h2 class="section-title title-white">Sermons &amp; <span style="color:var(--gold)">Teachings</span></h2>
+      </div>
+      <a href="https://www.youtube.com/channel/UCmpJUHS40NNiHGCV_K7ya-A" target="_blank" class="btn-gold" style="align-self:flex-end">Watch All →</a>
+    </div>
+    <div class="sermons-grid">
+      <div class="sermon-card">
+        <div class="sermon-cat">Sunday Message</div>
+        <div class="sermon-title">The Power of the Miracle Encounter</div>
+        <p class="sermon-text">Discover why God still performs miracles today and how your faith opens the door to a divine encounter every Sunday at DMMC Nairobi.</p>
+        <a href="https://www.youtube.com/channel/UCmpJUHS40NNiHGCV_K7ya-A" target="_blank" class="sermon-link">Watch on YouTube →</a>
+      </div>
+      <div class="sermon-card">
+        <div class="sermon-cat">Teaching Series</div>
+        <div class="sermon-title">Loyalty — The Foundation of Ministry</div>
+        <p class="sermon-text">Explore what true loyalty to God and leadership looks like in the life of a believer, drawn from the powerful teachings of Bishop Dag Heward-Mills.</p>
+        <a href="https://dagbooks.org" target="_blank" class="sermon-link">Read the Book →</a>
+      </div>
+      <div class="sermon-card">
+        <div class="sermon-cat">Evangelism</div>
+        <div class="sermon-title">Go Into All the World</div>
+        <p class="sermon-text">A call to every believer to take their place in the Great Commission — from the neighbourhoods of Nairobi to the ends of the earth.</p>
+        <a href="https://www.daghewardmills.org" target="_blank" class="sermon-link">Explore Resources →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-label">
+    <div class="section-tag" style="justify-content:center">
+      <div class="section-tag-line"></div>
+      <span>Life at DMMC</span>
+      <div class="section-tag-line"></div>
+    </div>
+    <h2 class="section-title title-white" style="text-align:center">Our Church in <span style="color:var(--gold)">Pictures</span></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item gallery-wide">
+      <img src="DSC09706.jpg" alt="Double Mega Experience — congregation worship">
+      <div class="gallery-overlay"><span>Double Mega Experience</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="DSC09733.jpg" alt="Congregation in worship">
+      <div class="gallery-overlay"><span>Congregation in worship</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="WhatsApp_Image_2025-03-14_at_5_41_29_PM.jpeg" alt="DMMC Nairobi campus">
+      <div class="gallery-overlay"><span>Church campus</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="DSC09739-Enhanced-NR.jpg" alt="Service interior">
+      <div class="gallery-overlay"><span>Miracle Encounter Service</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="WhatsApp_Image_2024-06-06_at_11_42_01_AM.jpeg" alt="Stone steeple">
+      <div class="gallery-overlay"><span>Stone steeple</span></div>
+    </div>
+    <div class="gallery-item gallery-wide">
+      <img src="Ff7rGy4XEAY7l_A__1_.jpeg" alt="Evening worship glow">
+      <div class="gallery-overlay"><span>Evening worship</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="container">
+    <div class="section-tag"><div class="section-tag-line"></div><span>What's On</span></div>
+    <h2 class="section-title">Upcoming <span class="gold">Events</span></h2>
+    <div class="events-list">
+      <div class="event-row">
+        <div class="event-date"><div class="ev-day">Every</div><div class="ev-mon">Sunday</div></div>
+        <div class="event-body"><div class="event-name">Miracle Encounter Service</div><div class="event-meta">10:00 AM – 1:00 PM &nbsp;·&nbsp; DMMC Nairobi</div></div>
+        <div class="event-badge">Weekly</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="ev-day">3</div><div class="ev-mon">Apr</div></div>
+        <div class="event-body"><div class="event-name">Good Friday Miracle Service</div><div class="event-meta">Global UD-OLGC Good Friday service &nbsp;·&nbsp; Accra, Ghana (Global broadcast)</div></div>
+        <div class="event-badge">Global</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="ev-day">14</div><div class="ev-mon">Apr</div></div>
+        <div class="event-body"><div class="event-name">Healing Jesus Campaign — Kikwit, DRC</div><div class="event-meta">Apr 14–18, 2026 &nbsp;·&nbsp; Led by Bishop Dag Heward-Mills &nbsp;·&nbsp; Kikwit, DR Congo</div></div>
+        <div class="event-badge">Campaign</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="ev-day">4</div><div class="ev-mon">Aug</div></div>
+        <div class="event-body"><div class="event-name">Give Thyself Wholly Conference</div><div class="event-meta">Aug 4–7, 2026 &nbsp;·&nbsp; Annual pastors' conference &nbsp;·&nbsp; Anagkazo Campus, Accra, Ghana</div></div>
+        <div class="event-badge">Conference</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="ev-day">3</div><div class="ev-mon">Nov</div></div>
+        <div class="event-body"><div class="event-name">Mountain of the Lord: The Homecoming</div><div class="event-meta">Nov 3–6, 2026 &nbsp;·&nbsp; All-churches gathering &nbsp;·&nbsp; Anagkazo Campus, Accra, Ghana</div></div>
+        <div class="event-badge">Global</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-tag"><div class="section-tag-line"></div><span>Find Us</span></div>
+        <h2 class="section-title title-white">Get in <span style="color:var(--gold)">Touch</span></h2>
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+            <div><div class="ci-label">Location</div><div class="ci-val">Nairobi, Kenya<br><span style="font-size:13px;color:rgba(255,255,255,0.3);">See map below ↓</span></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+            <div><div class="ci-label">Phone</div><div class="ci-val">Add your phone number here</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <div><div class="ci-label">Email</div><div class="ci-val">Add your email address here</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+            <div><div class="ci-label">Sunday Service</div><div class="ci-val">Miracle Encounter Service<br>Every Sunday · 10:00 AM – 1:00 PM</div></div>
+          </div>
+        </div>
+        <div class="social-row">
+          <a href="https://www.facebook.com/DMMCNairobi" target="_blank" class="social-btn">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook
+          </a>
+          <a href="https://www.youtube.com/channel/UCmpJUHS40NNiHGCV_K7ya-A" target="_blank" class="social-btn">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>YouTube
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>We'd Love to<br>Hear From You</h3>
+        <p>Have a question, prayer request, or want to know more about our church? Send us a message and we'll be in touch.</p>
+        <div class="form-row-2">
+          <input class="form-input" type="text" placeholder="Your Name">
+          <input class="form-input" type="email" placeholder="Your Email">
+        </div>
+        <div class="form-group"><input class="form-input" type="text" placeholder="Subject"></div>
+        <div class="form-group"><textarea class="form-input" placeholder="Your Message"></textarea></div>
+        <button class="btn-gold" onclick="alert('Thank you! Your message has been received. God bless you!')">Send Message</button>
+      </div>
+    </div>
+  </div>
+  <!-- MAP -->
+  <div class="map-section">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8175!2d36.8219!3d-1.2921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMcKwMTcnMzEuNiJTIDM2wrA0OScxOC44IkU!5e0!3m2!1sen!2ske!4v1234567890"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="DMMC Nairobi Location">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    Double Mega Missionary Church – Nairobi
+    <span>Part of UD-OLGC · © 2026 DMMC Nairobi</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#sermons">Sermons</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">Built with love for DMMC Nairobi 🙏</div>
+</footer>
+
+</body>
+</html>
